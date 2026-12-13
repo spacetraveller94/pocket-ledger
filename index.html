@@ -6,7 +6,7 @@
 <title>Pocket Ledger</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Pocket Ledger">
 <meta name="theme-color" content="#1B0A11">
 <link rel="apple-touch-icon" href="icon.png">
@@ -70,7 +70,7 @@ input:focus{outline:2px solid var(--acc);outline-offset:1px}
 .btn.del{color:var(--danger)}
 .err{color:var(--danger);font-size:13px;min-height:18px;margin-top:8px}
 button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:10}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:max(0px,calc(env(safe-area-inset-bottom,0px) - 14px));z-index:10}
 .nav div{display:flex;max-width:480px;margin:0 auto}
 .nav button{flex:1;background:none;border:0;color:var(--mute);font:inherit;font-size:12px;padding:10px 0 9px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
 .nav button b{font-size:20px;font-weight:400}
@@ -202,7 +202,6 @@ textarea{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:14px;
 <div class="scrim" id="mscrim"><div class="sheet" role="dialog" aria-modal="true"><h3 id="m-title"></h3><label for="m-paid">Date you got paid</label><input type="date" id="m-paid"><label for="m-carry">Left from last month</label><input id="m-carry" inputmode="decimal" placeholder="0.00" autocomplete="off"><div class="hint" id="m-note" style="margin-top:10px"></div><div class="err" id="m-err"></div><div class="btns"><button class="btn" id="m-cancel">Cancel</button><button class="btn pri" id="m-save">Save</button></div></div></div>
 <div class="scrim" id="fscrim"><div class="sheet" role="dialog" aria-modal="true"><h3 id="fx-title"></h3><label for="fx-desc">Description</label><input type="text" id="fx-desc" placeholder="e.g. Rent" autocomplete="off"><label for="fx-amt">Amount</label><input id="fx-amt" inputmode="decimal" placeholder="0.00" autocomplete="off"><div id="fx-duebox"><label for="fx-due">Due date (optional)</label><input type="date" id="fx-due"><div class="hint" style="margin-top:6px"><span id="fx-hint"></span></div></div><div class="err" id="fx-err"></div><div class="btns"><button class="btn" id="fx-cancel">Cancel</button><button class="btn pri" id="fx-save">Save</button></div></div></div>
 <div class="toast" id="toast" role="status"><span id="toast-t"></span><button id="toast-yes">Add</button><button id="toast-no" aria-label="Dismiss">✕</button></div>
-<script>(function(){var v=0,s=document.createElement('style'),b=document.createElement('button');b.type='button';b.textContent='⇅';b.setAttribute('aria-label','Raise or lower the bottom menu');b.style.cssText='position:fixed;top:2px;right:2px;width:28px;height:24px;padding:0;margin:0;border:0;background:none;color:#fff;opacity:.35;font-size:13px;z-index:2';function p(){s.textContent=v?('.nav{bottom:'+v+'px;box-shadow:0 '+v+'px 0 0 var(--card)}.fab,.toast,.sheet{margin-bottom:'+v+'px}.app{padding-bottom:'+(150+v)+'px}'):''}b.onclick=function(){v=v?0:60;p()};document.head.appendChild(s);document.body.appendChild(b);p()})();</script>
 <nav class="nav"><div><button id="n-exp"><b>💸</b>Expenses</button><button id="n-bills"><b>🧾</b>Payments</button><button id="n-shop"><b>🛒</b>Supermarket</button><button id="n-fixed"><b>📌</b>Fixed</button><button id="n-cal"><b>📅</b>Calendar</button></div></nav>
 <button class="fab" id="add">+ Add expense</button>
 
